@@ -26,9 +26,9 @@ jobs:
 
       - name: Check AndroidManifest
         run: |
-          echo "Checking AndroidManifest.xml"
-          test -f app/src/main/AndroidManifest.xml
-          xmllint --noout app/src/main/AndroidManifest.xml
+                - name: Validate AndroidManifest
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/AndroidManifest.xml'); print('Manifest XML valid')"
 
       - name: Build APK
         run: gradle assembleDebug --stacktrace
